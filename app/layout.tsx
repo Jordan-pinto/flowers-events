@@ -8,7 +8,9 @@ const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfa
 const lato = Lato({ weight: ['300', '400', '700'], subsets: ['latin'], variable: '--font-lato' })
 
 export const metadata: Metadata = {
-  title: "FLOWERS EVENTS | Le bar à cocktails qui vient à vous à Lyon",
+  title: {
+  default: "FLOWERS EVENTS | Le bar à cocktails qui vient à vous à Lyon",
+  template: "%s | FLOWERS EVENTS" },
   description: "Bar à cocktails éphémère et barman événementiel privé à Lyon et en Auvergne-Rhône-Alpes. Prestations sur-mesure pour mariages, soirées privées et événements d'entreprise.",
   keywords: [
     "barman à domicile Lyon", 
