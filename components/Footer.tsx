@@ -71,7 +71,25 @@ export default function Footer() {
             <Link href="/confidentialite" className="hover:text-gold transition">Politique de confidentialité</Link>
           </div>
         </div>
-        
+
+        {/* SIGNATURE */}
+        <p className="mt-6 text-xs text-gray-500 font-light">
+          Site imaginé et créé par
+          <a
+            href="https://www.instagram.com/jo.digitalweb?lqvp=MXI4czk4MHBpaHptdg=="
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-full border border-gold/50 px-3 py-1 font-bold text-offwhite transition duration-300 hover:border-gold hover:bg-gold hover:text-charcoal"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            @jo.digitalweb
+          </a>
+        </p>
+
       </div>
     </footer>
   )
