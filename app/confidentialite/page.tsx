@@ -14,7 +14,7 @@ export default function ConfidentialitePage() {
     <PageLegale titre="Politique de confidentialité" maj="23 décembre 2026">
       <Section titre="Responsable du traitement">
         <p>
-          JOE&apos;S, SAS au capital de 6 750,00 €, 63 rue de la Mairie, 01120 Thil (817 991 920 R.C.S. Bourg-en-Bresse), pour son
+          JOE&apos;S, SAS, 63 rue de la Mairie, 01120 Thil (817 991 920 R.C.S. Bourg-en-Bresse), pour son
           activité Flowers Events. Contact : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>
       </Section>

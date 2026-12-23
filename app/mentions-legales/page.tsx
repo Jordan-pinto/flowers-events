@@ -18,7 +18,6 @@ export default function MentionsLegalesPage() {
           lignes={[
             ['Activité', "Flowers Events, bar à cocktails éphémère et barman pour l'événementiel"],
             ['Société', "JOE'S, société par actions simplifiée (SAS)"],
-            ['Capital social', '6 750,00 €'],
             ['Siège social', '63 rue de la Mairie, 01120 Thil'],
             ['Établissement', "Flower's, 165 boulevard de la Croix-Rousse, 69004 Lyon (SIRET 817 991 920 00031)"],
             ['RCS', '817 991 920 R.C.S. Bourg-en-Bresse'],
