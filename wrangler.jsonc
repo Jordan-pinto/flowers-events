@@ -9,6 +9,11 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": false,
+  // Domaine du site (zone flowersevents.fr sur Cloudflare) ; le Worker redirige www vers flowersevents.fr.
+  "routes": [
+    { "pattern": "flowersevents.fr", "custom_domain": true },
+    { "pattern": "www.flowersevents.fr", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
