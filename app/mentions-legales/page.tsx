@@ -25,7 +25,7 @@ export default function MentionsLegalesPage() {
             ['Code NAF', '56.10A, restauration traditionnelle'],
             ['Téléphone', <a key="t" href={`tel:${SITE.telephoneIntl}`}>{SITE.telephone}</a>],
             ['E-mail', <a key="e" href={`mailto:${SITE.email}`}>{SITE.email}</a>],
-            ['Directeur de la publication', 'Florian Vorbe, président'],
+            ['Responsable et directeur de la publication', 'Florian Vorbe, président'],
           ]}
         />
       </Section>
