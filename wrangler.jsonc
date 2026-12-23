@@ -1,0 +1,29 @@
+// Flowers Events sur Cloudflare Workers (site statique + formulaire).
+// Déploiement : npm run deploy (next build, en-têtes, puis wrangler deploy).
+// Secrets à créer une fois : npx wrangler secret put SMTP_PASS (et SMTP_HOST, SMTP_PORT, SMTP_USER, EMAIL_DESTINATION).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "flowers-events",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Domaine du site (zone flowersevents.fr sur Cloudflare) ; le Worker redirige www vers flowersevents.fr.
+  "routes": [
+    { "pattern": "flowersevents.fr", "custom_domain": true },
+    { "pattern": "www.flowersevents.fr", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": true
+  },
+  // 5 envois par minute et par adresse IP, au plus.
+  "ratelimits": [
+    { "name": "LIMITE", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

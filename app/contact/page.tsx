@@ -1,4 +1,11 @@
+import type { Metadata } from 'next'
 import ContactForm from '@/components/ContactForm'
+
+export const metadata: Metadata = {
+  title: 'Demande de devis',
+  description: "Une date, un lieu, une idée ? Décrivez votre événement (mariage, anniversaire, soirée d'entreprise) et recevez un devis pour votre bar à cocktails éphémère à Lyon.",
+  alternates: { canonical: '/contact' },
+}
 
 export default function ContactPage() {
   return (
@@ -28,7 +35,7 @@ export default function ContactPage() {
         
         {/* CONTACT DIRECT */}
         <div className="mt-20 text-center border-t border-gray-900 pt-12">
-          <p className="text-gray-400 font-light mb-2">Vous préférez nous contacter directement ?</p>
+          <p className="text-gray-300 font-light mb-2">Vous préférez nous contacter directement ?</p>
           <a 
             href="mailto:contact@flowersevents.fr" 
             className="text-gold font-serif text-xl tracking-widest hover:text-offwhite transition duration-300"

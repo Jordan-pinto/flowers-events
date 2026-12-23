@@ -1,122 +1,76 @@
-import Link from "next/link";
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { PageLegale, Section, Fiche } from '../../components/PageLegale'
+import { SITE } from '../../lib/site'
 
-export const metadata = {
-  title: "Mentions légales - Flowers Events",
-  robots: {
-    index: false,
-    follow: true,
-  },
-};
+export const metadata: Metadata = {
+  title: 'Mentions légales',
+  description: 'Mentions légales du site Flowers Events : éditeur, hébergeur, propriété intellectuelle.',
+  alternates: { canonical: '/mentions-legales' },
+  robots: { index: false, follow: true },
+}
 
 export default function MentionsLegalesPage() {
   return (
-    <div className="pt-32 pb-24 px-6 min-h-screen bg-charcoal">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-16">
-          <h1 className="font-serif text-3xl md:text-5xl text-gold mb-6 uppercase tracking-widest">
-            Mentions Légales
-          </h1>
-          <div className="h-px bg-gray-800 w-24 mx-auto"></div>
-        </div>
+    <PageLegale titre="Mentions légales" maj="23 décembre 2026">
+      <Section titre="Éditeur du site">
+        <Fiche
+          lignes={[
+            ['Activité', "Flowers Events, bar à cocktails éphémère et barman pour l'événementiel"],
+            ['Société', "JOE'S, société par actions simplifiée (SAS)"],
+            ['Siège social', '63 rue de la Mairie, 01120 Thil'],
+            ['Établissement', "Flower's, 165 boulevard de la Croix-Rousse, 69004 Lyon (SIRET 817 991 920 00031)"],
+            ['RCS', '817 991 920 R.C.S. Bourg-en-Bresse'],
+            ['Code NAF', '56.10A, restauration traditionnelle'],
+            ['Téléphone', <a key="t" href={`tel:${SITE.telephoneIntl}`}>{SITE.telephone}</a>],
+            ['E-mail', <a key="e" href={`mailto:${SITE.email}`}>{SITE.email}</a>],
+            ['Responsable et directeur de la publication', 'Florian Vorbe, président'],
+          ]}
+        />
+      </Section>
 
-        <div className="space-y-10 text-gray-300 font-light leading-relaxed">
-          <section>
-            <h2 className="text-xl font-serif text-offwhite mb-4 uppercase tracking-wider">
-              1. Éditeur du site
-            </h2>
-            <p className="mb-2">Le présent site internet est édité par :</p>
-            <ul className="list-none space-y-1 text-gray-400">
-              <li>
-                <strong>Nom de l&apos;entreprise :</strong> JOE&apos;S
-              </li>
-              <li>
-                <strong>Responsable :</strong> Jordan Pinto
-              </li>
-              <li>
-                <strong>Siège social :</strong> Thil (01120)
-              </li>
-              <li>
-                <strong>SIRET :</strong> 817 991 920 00023
-              </li>
-              <li>
-                <strong>E-mail :</strong> contact@flowersevents.fr
-              </li>
-              <li>
-                <strong>Téléphone :</strong> 04 78 72 77 60
-              </li>
-            </ul>
-          </section>
+      <Section titre="Hébergement">
+        <Fiche
+          lignes={[
+            ['Hébergeur', 'Cloudflare, Inc.'],
+            ['Adresse', '101 Townsend Street, San Francisco, CA 94107, États-Unis'],
+            ['Site', <a key="c" href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer">cloudflare.com</a>],
+          ]}
+        />
+      </Section>
 
-          <section>
-            <h2 className="text-xl font-serif text-offwhite mb-4 uppercase tracking-wider">
-              2. Hébergement
-            </h2>
-            <p className="mb-2">L&apos;hébergement du site est assuré par :</p>
-            <ul className="list-none space-y-1 text-gray-400">
-              <li>
-                <strong>Hébergeur :</strong> LIGNE WEB SERVICES (LWS).
-              </li>
-              <li>
-                <strong>Adresse :</strong> 10 rue Penthièvre, 75008 Paris,
-                France
-              </li>
-              <li>
-                <strong>Site Web :</strong> www.lws.fr
-              </li>
-            </ul>
-            <p className="mt-4 text-sm italic text-gray-500">
-              (Note : Vercel est l&apos;hébergeur standard de Next.js. Nous
-              pourrons changer cette mention si tu choisis un autre hébergeur
-              lors de la mise en ligne).
-            </p>
-          </section>
+      <Section titre="Conception">
+        <Fiche lignes={[['Conception et réalisation', 'Jordan Pinto']]} />
+      </Section>
 
-          <section>
-            <h2 className="text-xl font-serif text-offwhite mb-4 uppercase tracking-wider">
-              3. Propriété intellectuelle
-            </h2>
-            <p>
-              L&apos;ensemble de ce site relève de la législation française et
-              internationale sur le droit d&apos;auteur et la propriété
-              intellectuelle. Tous les droits de reproduction sont réservés, y
-              compris pour les documents téléchargeables et les représentations
-              iconographiques et photographiques.
-            </p>
-            <p className="mt-4">
-              La reproduction de tout ou partie de ce site sur un support
-              électronique ou papier quel qu&apos;il soit est formellement
-              interdite sauf autorisation expresse du directeur de la
-              publication.
-            </p>
-          </section>
+      <Section titre="Propriété intellectuelle">
+        <p>
+          Les textes, le logo, les illustrations, les photographies et le code de ce site sont protégés par le droit d&apos;auteur.
+          Toute reproduction ou réutilisation, totale ou partielle, sans autorisation écrite de l&apos;éditeur est interdite.
+        </p>
+      </Section>
 
-          <section>
-            <h2 className="text-xl font-serif text-offwhite mb-4 uppercase tracking-wider">
-              4. Responsabilité
-            </h2>
-            <p>
-              FLOWERS EVENTS s&apos;efforce d&apos;assurer au mieux de ses
-              possibilités, l&apos;exactitude et la mise à jour des informations
-              diffusées sur ce site, dont elle se réserve le droit de corriger,
-              à tout moment et sans préavis, le contenu.
-            </p>
-            <p className="mt-4">
-              L&apos;abus d&apos;alcool est dangereux pour la santé, à consommer
-              avec modération. Les prestations proposées par FLOWERS EVENTS
-              s&apos;adressent uniquement à un public majeur.
-            </p>
-          </section>
-        </div>
+      <Section titre="Données personnelles">
+        <p>
+          Le site ne dépose aucun cookie et n&apos;utilise ni outil de mesure d&apos;audience, ni publicité. Les polices de caractères sont
+          hébergées avec le site : aucune donnée n&apos;est envoyée à un service tiers lors de la visite.
+        </p>
+        <p>
+          Les informations saisies dans le formulaire de contact servent uniquement à répondre à votre demande. Leur traitement est
+          détaillé dans la <Link href="/confidentialite">politique de confidentialité</Link>.
+        </p>
+        <p>
+          Les liens vers Instagram, Facebook et le site du Flower&apos;s mènent à des services tiers, soumis à leurs propres politiques
+          de confidentialité.
+        </p>
+      </Section>
 
-        <div className="mt-20 text-center">
-          <Link
-            href="/"
-            className="text-gold hover:text-offwhite transition duration-300 text-sm tracking-widest uppercase pb-1 border-b border-gold/30 hover:border-offwhite"
-          >
-            Retour à l&apos;accueil
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
+      <Section titre="Alcool">
+        <p>
+          L&apos;abus d&apos;alcool est dangereux pour la santé, à consommer avec modération. La vente d&apos;alcool aux mineurs est
+          interdite : les prestations de Flowers Events s&apos;adressent à un public majeur.
+        </p>
+      </Section>
+    </PageLegale>
+  )
 }

@@ -7,14 +7,32 @@
   --color-beige: #E6DCC8;
   --color-gold: #C5A059;
   --color-darkgreen: #0A1F15;
-
-  /* Nos typographies */
-  --font-serif: var(--font-playfair);
-  --font-sans: var(--font-lato);
 }
 
-/* Couleurs de fond par défaut */
+/* Typographies : « inline » car --font-playfair et --font-lato sont définies par next/font sur <body>,
+   pas sur :root. Sans cela, les titres s'affichaient en Times New Roman. */
+@theme inline {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-lato), system-ui, sans-serif;
+}
+
 body {
   background-color: var(--color-charcoal);
   color: var(--color-offwhite);
+}
+
+/* Focus visible au clavier, sur tous les éléments interactifs. */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Apparition du haut de l'accueil : un léger glissement, jamais de texte invisible (bon pour le LCP). */
+@keyframes apparition {
+  from { transform: translateY(24px); }
+  to { transform: none; }
+}
+.apparition { animation: apparition 0.8s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .apparition { animation: none; }
 }
