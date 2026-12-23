@@ -105,9 +105,10 @@ async function contact(request: Request, env: Env): Promise<Response> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
-    // Une seule adresse : https://flowersevents.fr (sans www).
-    if (url.hostname === 'www.flowersevents.fr') {
+    // Une seule adresse : https://flowersevents.fr (sans www, toujours en https).
+    if (url.hostname === 'www.flowersevents.fr' || (url.protocol === 'http:' && url.hostname === 'flowersevents.fr')) {
       url.hostname = 'flowersevents.fr'
+      url.protocol = 'https:'
       return Response.redirect(url.toString(), 301)
     }
     if (url.pathname === '/api/contact') {
